@@ -13,3 +13,4 @@ Before launch, search the files for these and replace them:
 Domain: madammedspa.com   Email: Madam@Madammedspa.com
 After launch: submit the booking form once, then click the activation link
 FormSubmit emails to Madam@Madammedspa.com — the form works after that.
+
