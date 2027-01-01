@@ -30,6 +30,7 @@ fbq('track', 'PageView');
 REMOVE THIS LINE
      ======================================================================= -->
 
+<link rel="preconnect" href="https://app.acuityscheduling.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
@@ -61,11 +62,37 @@ a{color:inherit}
 .hero .desc{margin:14px auto 0;max-width:560px;font-size:18px;color:#F3E6DC}
 .hero .btn{margin-top:34px}
 .frame{position:absolute;inset:14px;border:1px solid rgba(221,179,148,.28);pointer-events:none}
+.was{font-size:clamp(15px,3.6vw,19px);color:#CDB2A8;white-space:nowrap}
+.was s{text-decoration-thickness:1px}
+.price-wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px}
+.rating{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:14px;letter-spacing:.06em}
+.stars{font-size:19px;letter-spacing:3px;line-height:1}
+.rating-hero{margin-top:20px;color:#F3E6DC}
+.rating-hero .stars{color:var(--gold)}
+.rating-book{justify-content:flex-start;margin:0 0 16px;color:var(--ink)}
+.rating-book .stars{color:#B5833F}
+.cta-band{padding:44px 0;text-align:center;background:var(--ivory)}
+.btn-bur{background:var(--bur);color:var(--ivory)}
+.btn-bur:hover{background:#5E0A18}
+.faq{padding-top:40px;padding-bottom:24px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 0;font-family:'Bodoni Moda',Didot,Georgia,serif;font-size:clamp(19px,4.6vw,22px);line-height:1.3;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 auto;font-family:'Jost',Arial,sans-serif;font-size:26px;font-weight:300;color:#7A1E2E}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:2px solid #7A1E2E;outline-offset:3px}
+.faq details p{margin:0 0 20px;max-width:720px;color:var(--mute)}
+.book-price{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.book-price .now{font-family:'Bodoni Moda',Didot,Georgia,serif;font-size:40px;line-height:1;color:#7A1E2E}
+.book-price .was{color:var(--mute);font-size:17px}
+.scarcity{margin:0 0 22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:#7A1E2E}
+.sticky .p s{display:block;font-size:11px;color:#CDB2A8}
 /* sections */
 section{padding:72px 0}
 h2{margin:10px 0 28px;font-size:clamp(32px,6vw,48px);line-height:1.1}
 h2 em{color:#7A1E2E}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
 .steps li{background:#fff;border:1px solid #E5D6CA;padding:26px 24px}
 .steps .n{display:block;font-size:34px;line-height:1;color:#7A1E2E;margin-bottom:12px}
 .steps p{margin:0;font-size:16px}
@@ -73,7 +100,7 @@ h2 em{color:#7A1E2E}
 /* results */
 .results{background:var(--deep);color:var(--ivory)}
 .results h2 em{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
 .pair{margin:0}
 .pair-imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .shot{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1d0a0d}
@@ -91,7 +118,7 @@ h2 em{color:#7A1E2E}
 .notice{margin:18px 0 0;padding:20px 22px;background:var(--bur);color:var(--ivory);font-size:16px;line-height:1.6}
 /* footer */
 footer{background:var(--noir);color:#CDB2A8;padding:56px 0 120px;font-size:15px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:32px}
 footer .eyebrow{color:var(--gold);margin-bottom:12px}
 footer p{margin:0}
 footer a{color:var(--ivory);text-decoration:none}
@@ -101,6 +128,60 @@ footer a{color:var(--ivory);text-decoration:none}
 .sticky .p{color:var(--ivory);font-size:13px;line-height:1.25}
 .sticky .p b{display:block;font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:22px;color:var(--gold)}
 .sticky.hide{transform:translateY(110%)}
+/* phone refinements */
+.hero .top a,footer a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}
+.tag{font-size:11px}
+@media (max-width:600px){
+.hero{padding:14px 0 56px}
+.logo{width:min(62vw,300px);margin-top:18px}
+.hero .eyebrow{margin-top:20px!important}
+.offer-name{margin-top:16px}
+.price-row{margin-top:16px}
+.hero .full{margin-top:16px}
+.hero .desc{margin-top:10px;font-size:17px}
+.hero .btn{margin-top:22px;width:100%;max-width:300px}
+.rating-hero{margin-top:14px}
+section{padding:56px 0}
+.cta-band{padding:36px 20px}
+.cta-band .btn{width:100%;max-width:340px}
+.faq{padding-top:28px;padding-bottom:16px}
+.book-card{padding:2px;margin:0 -12px}
+.notice{padding:18px}
+}
+@media (max-width:340px){
+.wrap{padding:0 14px}
+.hero .top{font-size:10px;letter-spacing:.14em}
+.chip,.scarcity{letter-spacing:.12em}
+.sticky{gap:8px;padding-left:10px;padding-right:10px}
+.sticky .btn{padding:0 12px;letter-spacing:.18em}
+.btn{padding:0 20px}
+}
+@media (max-width:380px){
+.hero .top{font-size:10px;letter-spacing:.12em;white-space:nowrap}
+}
+@media (min-width:601px) and (max-width:899px) and (min-height:521px){
+.hero{padding:18px 0 56px}
+.logo{width:300px;margin-top:20px}
+.hero .eyebrow{margin-top:22px!important}
+.offer-name{margin-top:18px;font-size:50px}
+.price-row{margin-top:18px}
+.price{font-size:84px}
+.hero .full{margin-top:18px}
+.hero .btn{margin-top:24px}
+}
+@media (orientation:landscape) and (max-height:520px){
+.hero{padding:10px 0 40px}
+.logo{width:200px;margin-top:6px}
+.hero .eyebrow{margin-top:10px!important}
+.offer-name{margin-top:8px;font-size:34px}
+.price-row{margin-top:8px}
+.price{font-size:56px}
+.hero .full{margin-top:10px}
+.hero .desc{margin-top:6px;font-size:16px}
+.hero .btn{margin-top:14px;min-height:48px}
+.sticky{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.sticky .btn{min-height:44px}
+}
 @media (min-width:900px){.sticky{display:none} footer{padding-bottom:56px} section{padding:96px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -115,12 +196,13 @@ footer a{color:var(--ivory);text-decoration:none}
     <p class="eyebrow" style="margin-top:34px;color:var(--gold)">Madam MedSpa</p>
     <h1 class="offer-name serif">Face and Neck Tightening <span class="ital" style="color:var(--gold)">Promo</span></h1>
     <div class="price-row">
-      <span class="price serif">$69</span>
+      <span class="price-wrap"><span class="price serif">$69</span><span class="was"><span aria-hidden="true">— </span><s>Regularly $350</s></span></span>
       <span class="chips"><span class="chip">75 minutes</span><span class="chip">Includes a personal skin analysis</span></span>
     </div>
     <p class="full">Face and Neck Tightening Promo — $69, 75 minutes, includes a personal skin analysis.</p>
     <p class="desc">A non-invasive face and neck firming and lifting treatment, includes a personal skin analysis, no downtime.</p>
     <a class="btn" href="#book">Book Now</a>
+    <p class="rating rating-hero" role="img" aria-label="Rated 5 stars on Google"><span class="stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Rated 5 stars on Google</span></p>
   </div>
 </header>
 
@@ -168,7 +250,7 @@ footer a{color:var(--ivory);text-decoration:none}
         </div>
       </figure>
         <figure class="composite">
-          <img src="/media/results/pair2-composite.jpg" alt="Face and neck before and after, combined photo" loading="lazy" decoding="async">
+          <img src="/media/results/pair2-composite.jpg" width="1600" height="1600" alt="Face and neck before and after, combined photo" loading="lazy" decoding="async">
           <figcaption>Face &amp; neck</figcaption>
         </figure>
       </div>
@@ -176,15 +258,36 @@ footer a{color:var(--ivory);text-decoration:none}
     </div>
   </section>
 
+  <div class="cta-band">
+    <a class="btn btn-bur" href="#book">Book Now — $69</a>
+  </div>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#7A1E2E">Good to know</p>
+      <h2 id="faqTitle" class="serif">Questions <em class="ital">&amp; answers</em></h2>
+      <div>
+        <details><summary>How long is the appointment?</summary><p>75 minutes, including your personal skin analysis.</p></details>
+        <details><summary>What happens at my first visit?</summary><p>We start with a skin examination, build your personal treatment plan, then your face and neck tightening treatment in a private suite.</p></details>
+        <details><summary>Is the treatment painful? Is there downtime?</summary><p>It's non-invasive and gentle, with no downtime — you can go straight back to your day.</p></details>
+        <details><summary>What happens after I book?</summary><p>We call you from (754) 336-0432 to confirm. Your appointment is final once confirmed by phone or text.</p></details>
+        <details><summary>Where are you located, and is there parking?</summary><p>5491 N University Dr, Suite 103, Coral Springs, FL 33067 — with free parking right outside.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section id="book" class="booking" aria-labelledby="bookTitle">
     <div class="wrap">
-      <p class="eyebrow" style="color:#7A1E2E">Face and Neck Tightening Promo · $69</p>
+      <p class="eyebrow" style="color:#7A1E2E">Face and Neck Tightening Promo</p>
       <h2 id="bookTitle" class="serif">Book your <em class="ital">appointment</em></h2>
+      <p class="book-price"><span class="now">$69</span><span class="was"><span aria-hidden="true">— </span><s>Regularly $350</s></span></p>
+      <p class="scarcity">New-client offer · Limited appointments each day</p>
+      <p class="rating rating-book" role="img" aria-label="Rated 5 stars on Google"><span class="stars" aria-hidden="true">★★★★★</span><span aria-hidden="true">Rated 5 stars on Google</span></p>
       <div class="book-card">
         <iframe src="https://app.acuityscheduling.com/schedule.php?owner=41174381&appointmentType=102237869" title="Schedule Appointment" width="100%" height="800" frameBorder="0" allow="payment"></iframe>
         <script src="https://embed.acuityscheduling.com/js/embed.js" type="text/javascript"></script>
       </div>
-      <p class="notice">Please note: appointments are not guaranteed. Your appointment is only final once it has been confirmed by our team. We will call you from (754) 336-0432 to confirm — please keep your phone available. If we can't reach you, your appointment time may be released.</p>
+      <p class="notice">After you book, we'll call from (754) 336-0432 to confirm — please keep your phone handy so we can lock in your time. Your appointment is only final once it has been confirmed by our team. If we can't reach you, your appointment time may be released.</p>
     </div>
   </section>
 </main>
@@ -203,7 +306,7 @@ footer a{color:var(--ivory);text-decoration:none}
 </footer>
 
 <div class="sticky" id="sticky">
-  <span class="p"><b>$69</b>Face &amp; Neck Promo</span>
+  <span class="p"><b>$69</b><s>Regularly $350</s></span>
   <a class="btn" href="#book">Book Now</a>
 </div>
 <script>
